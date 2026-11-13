@@ -56,7 +56,11 @@ export class Renderer {
     private current3DRenderLists: Map<string, THREE.Scene> = new Map();
     private current2DRenderLists: Set<string> = new Set();
 
-    constructor(private materials: SceneMaterialManager, private composeWidth: number, private composeHeight: number, palette: Palette) {
+    constructor(
+        private materials: SceneMaterialManager,
+        private composeWidth: number, private composeHeight: number,
+        palette: Palette, private lodScale: number) {
+
         const container = document.getElementById('container');
         assertIsDefined(container, '<div id="container"> not found');
         this.container = container;
@@ -83,6 +87,10 @@ export class Renderer {
 
     setTextEffect(effect: TextEffect) {
         this.textEffect = effect;
+    }
+
+    setLODScale(lodScale: number) {
+        this.lodScale = lodScale;
     }
 
     setComposeSize(width: number, height: number) {
@@ -156,7 +164,7 @@ export class Renderer {
             list.clear();
             this.current3DRenderLists.set(listId, list);
         }
-        scene.buildRenderLists(renderTarget.width, renderTarget.height, layer.camera, this.current3DRenderLists, palette);
+        scene.buildRenderLists(renderTarget.width, renderTarget.height, layer.camera, this.current3DRenderLists, palette, this.lodScale);
         for (const listId of layer.lists) {
             const list = this.current3DRenderLists.get(listId);
             assertIsDefined(list);

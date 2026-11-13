@@ -69,8 +69,8 @@ export class GroundSmokeEntity implements Entity {
         this.helper.updateAttributes(this.system);
     }
 
-    render3D(targetWidth: number, targetHeight: number, camera: THREE.Camera, lists: Map<string, THREE.Scene>, palette: Palette): void {
-        this.helper.addToRenderList(this.obj.position, this.obj.scale, targetWidth, camera, palette, SceneLayers.EntityVolumes, lists);
+    render3D(targetWidth: number, targetHeight: number, camera: THREE.Camera, lists: Map<string, THREE.Scene>, palette: Palette, lodScale: number): void {
+        this.helper.addToRenderList(this.obj.position, this.obj.scale, targetWidth, camera, palette, SceneLayers.EntityVolumes, lists, lodScale);
     }
 
     render2D(targetWidth: number, targetHeight: number, camera: THREE.Camera, lists: Set<string>, painter: CanvasPainter, palette: Palette): void {

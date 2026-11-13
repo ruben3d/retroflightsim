@@ -174,6 +174,7 @@ export class Game {
             this.materials.setShadingType(profile.shading);
             this.renderer.setPalette(this.getPalette());
             this.renderer.setTextEffect(profile.textEffect);
+            this.renderer.setLODScale(profile.lodScale);
         });
         this.configService.flightModels.addChangeListener(flightModel => {
             this.player.setFlightModel(flightModel);

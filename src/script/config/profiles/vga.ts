@@ -6,6 +6,7 @@ import { DisplayShading, DisplayResolution, FogQuality, TechProfile } from "./pr
 
 export const VGAProfile: TechProfile = {
     fpsCap: true,
+    lodScale: 1.0,
     textEffect: TextEffect.NONE,
     shading: DisplayShading.STATIC,
     resolution: DisplayResolution.LO_RES,

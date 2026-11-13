@@ -20,6 +20,7 @@ export function modelScaledMaxSize(maxSize: number, scale: THREE.Vector3): numbe
 }
 
 export const DEFAULT_LOD_BIAS = 3;
+export const DEFAULT_LOD_SCALE = 1.0;
 
 const ANIM_ROTATE_UP_SPEED = 0.4; // Revolutions per second
 const REF_WIDTH = 320; // Pixels
@@ -123,13 +124,16 @@ export class LODHelper {
         position: THREE.Vector3, quaternion: THREE.Quaternion, scale: THREE.Vector3,
         targetWidth: number, camera: THREE.Camera, palette: Palette,
         flatsId: string, volumesId: string, lists: Map<string, THREE.Scene>,
+        lodScale: number,
         forceLodLevel?: number) {
 
         const hasFlats = lists.has(flatsId);
         const hasVolumes = lists.has(volumesId);
         if (!hasFlats && !hasVolumes) return;
 
-        const lodLevel = forceLodLevel !== undefined ? forceLodLevel : getLodLevel(position, scale, targetWidth, camera, this.model.maxSize, this.bias);
+        const lodLevel = forceLodLevel !== undefined ? forceLodLevel :
+            getLodLevel(position, scale, targetWidth, camera, this.model.maxSize, lodScale, this.bias);
+
         if (lodLevel >= this.model.lod.length) return;
 
         if (hasFlats && this.model.lod[lodLevel].flats.length > 0) {
@@ -227,12 +231,15 @@ export class ParticleSystemHelper {
         position: THREE.Vector3, scale: THREE.Vector3,
         targetWidth: number, camera: THREE.Camera, palette: Palette,
         volumesId: string, lists: Map<string, THREE.Scene>,
+        lodScale: number,
         forceLodLevel?: number) {
 
         const hasVolumes = lists.has(volumesId);
         if (!hasVolumes) return;
 
-        const lodLevel = forceLodLevel !== undefined ? forceLodLevel : getLodLevel(position, scale, targetWidth, camera, this.model.maxSize, this.bias);
+        const lodLevel = forceLodLevel !== undefined ? forceLodLevel :
+            getLodLevel(position, scale, targetWidth, camera, this.model.maxSize, lodScale, this.bias);
+
         if (lodLevel >= this.model.lod.length) return;
 
         if (hasVolumes && this.model.lod[lodLevel].volumes.length > 0) {
@@ -260,7 +267,7 @@ export class ParticleSystemHelper {
     }
 }
 
-export function getLodLevel(position: THREE.Vector3, scale: THREE.Vector3, targetWidth: number, camera: THREE.Camera, modelMaxSize: number, bias: number = DEFAULT_LOD_BIAS): number {
+export function getLodLevel(position: THREE.Vector3, scale: THREE.Vector3, targetWidth: number, camera: THREE.Camera, modelMaxSize: number, lodScale: number = DEFAULT_LOD_SCALE, bias: number = DEFAULT_LOD_BIAS): number {
     if ('isPerspectiveCamera' in camera === false || modelMaxSize === 0) {
         return 0;
     }
@@ -273,5 +280,5 @@ export function getLodLevel(position: THREE.Vector3, scale: THREE.Vector3, targe
     const realSize = relativeSize * targetWidth;
     const ratio = realSize / referenceSize;
     const scaledRelativeSize = relativeSize * ratio;
-    return scaledRelativeSize >= 1 ? 0 : Math.max(0, Math.floor(-Math.log2(scaledRelativeSize)) - bias);
+    return scaledRelativeSize >= 1 ? 0 : Math.max(0, Math.floor(-Math.log2(scaledRelativeSize * lodScale)) - bias);
 }

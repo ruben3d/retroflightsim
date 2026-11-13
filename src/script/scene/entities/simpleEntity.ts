@@ -53,11 +53,12 @@ export class SimpleEntity implements Entity {
         //
     }
 
-    render3D(targetWidth: number, targetHeight: number, camera: THREE.Camera, lists: Map<string, THREE.Scene>, palette: Palette): void {
+    render3D(targetWidth: number, targetHeight: number, camera: THREE.Camera, lists: Map<string, THREE.Scene>, palette: Palette, lodScale: number): void {
         this.lodHelper.addToRenderList(
             this.position, this.quaternion, this.scale,
             targetWidth, camera, palette,
-            this.flatLayerId, this.volumeLayerId, lists);
+            this.flatLayerId, this.volumeLayerId, lists,
+            lodScale);
     }
 
     render2D(targetWidth: number, targetHeight: number, camera: THREE.Camera, lists: Set<string>, painter: CanvasPainter, palette: Palette): void {

@@ -3,7 +3,7 @@ import { AudioClip } from '../../audio/audioSystem';
 import { Palette } from "../../config/palettes/palette";
 import { TERRAIN_MODEL_SIZE, TERRAIN_SCALE } from '../../defs';
 import { FlightModel } from '../../physics/model/flightModel';
-import { LODHelper, getLodLevel } from '../../render/helpers';
+import { DEFAULT_LOD_SCALE, LODHelper, getLodLevel } from '../../render/helpers';
 import { CanvasPainter } from "../../render/screen/canvasPainter";
 import { HUDFocusMode } from '../../state/gameDefs';
 import { easeOutQuad, easeOutQuint, FORWARD, RIGHT, UP } from '../../utils/math';
@@ -369,7 +369,7 @@ export class PlayerEntity implements Entity {
         return this.flightModel.isCrashed();
     }
 
-    render3D(targetWidth: number, targetHeight: number, camera: THREE.Camera, lists: Map<string, THREE.Scene>, palette: Palette): void {
+    render3D(targetWidth: number, targetHeight: number, camera: THREE.Camera, lists: Map<string, THREE.Scene>, palette: Palette, lodScale: number): void {
 
         if (!this.isCrashed) {
             this.shadowPosition.copy(this.position).setY(0);
@@ -380,7 +380,7 @@ export class PlayerEntity implements Entity {
             this.modelShadow.addToRenderList(
                 this.shadowPosition, this.shadowQuaternion, this.shadowScale,
                 targetWidth, camera, palette,
-                SceneLayers.EntityFlats, SceneLayers.EntityVolumes, lists);
+                SceneLayers.EntityFlats, SceneLayers.EntityVolumes, lists, lodScale);
         }
 
         if (this._exteriorView) {
@@ -389,14 +389,14 @@ export class PlayerEntity implements Entity {
             this.modelBody.addToRenderList(
                 this.position, this.quaternion, this.obj.scale,
                 targetWidth, camera, palette,
-                SceneLayers.EntityFlats, SceneLayers.EntityVolumes, lists, lod);
+                SceneLayers.EntityFlats, SceneLayers.EntityVolumes, lists, lodScale, lod);
 
             if (lod === 0) {
                 if (this.landingGearState !== AircraftDeviceState.RETRACTED) {
                     this.modelLandingGear?.addToRenderList(
                         this.position, this.quaternion, this.obj.scale,
                         targetWidth, camera, palette,
-                        SceneLayers.EntityFlats, SceneLayers.EntityVolumes, lists, 0);
+                        SceneLayers.EntityFlats, SceneLayers.EntityVolumes, lists, DEFAULT_LOD_SCALE, 0);
                 }
 
                 for (let i = 0; i < this.controlSurfaceDescriptors.length; i++) {
@@ -407,7 +407,7 @@ export class PlayerEntity implements Entity {
                     d.model.addToRenderList(
                         this._v, this._q, this.obj.scale,
                         targetWidth, camera, palette,
-                        SceneLayers.EntityFlats, SceneLayers.EntityVolumes, lists, 0);
+                        SceneLayers.EntityFlats, SceneLayers.EntityVolumes, lists, DEFAULT_LOD_SCALE, 0);
                 }
             }
         }

@@ -66,7 +66,7 @@ export class SceneryField implements Entity {
         //
     }
 
-    render3D(targetWidth: number, targetHeight: number, camera: THREE.Camera, layers: Map<string, THREE.Scene>, palette: Palette): void {
+    render3D(targetWidth: number, targetHeight: number, camera: THREE.Camera, layers: Map<string, THREE.Scene>, palette: Palette, lodScale: number): void {
         if (!layers.has(SceneLayers.EntityFlats) && !layers.has(SceneLayers.EntityVolumes)) return;
         this.tmpVector2.set(camera.position.x, camera.position.z);
         if (!this.paddedArea.containsPoint(this.tmpVector2)) return;
@@ -82,7 +82,7 @@ export class SceneryField implements Entity {
                     item.entity.position.set(x + item.offset.x, 0, z + item.offset.z);
                     this.tmpVector2.set(item.entity.position.x, item.entity.position.z);
                     if (!this.area.containsPoint(this.tmpVector2)) continue;
-                    item.entity.render3D(targetWidth, targetHeight, camera, layers, palette);
+                    item.entity.render3D(targetWidth, targetHeight, camera, layers, palette, lodScale);
                 }
             }
         }

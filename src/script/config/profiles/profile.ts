@@ -20,6 +20,7 @@ export enum FogQuality {
 
 export interface TechProfile {
     fpsCap: boolean;
+    lodScale: number;
     textEffect: TextEffect;
     shading: DisplayShading;
     resolution: DisplayResolution;

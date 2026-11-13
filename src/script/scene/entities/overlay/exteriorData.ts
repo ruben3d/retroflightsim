@@ -44,7 +44,7 @@ export class ExteriorDataEntity implements Entity {
         this.weaponsTarget = this.actor.weaponsTarget;
     }
 
-    render3D(targetWidth: number, targetHeight: number, camera: THREE.Camera, lists: Map<string, THREE.Scene>, palette: Palette): void {
+    render3D(targetWidth: number, targetHeight: number, camera: THREE.Camera, lists: Map<string, THREE.Scene>, palette: Palette, lodScale: number): void {
         // Nothing
     }
 

@@ -35,7 +35,7 @@ function setup(): [Kernel, ConfigService, KeyboardControlDevice, JoystickControl
     );
     config.techProfiles.setActive(TechProfiles.VGA);
     const materials = new SceneMaterialManager(VGANoonPalette, FogQuality.LOW, DisplayShading.STATIC);
-    const renderer = new Renderer(materials, H_RES, V_RES, VGANoonPalette);
+    const renderer = new Renderer(materials, H_RES, V_RES, VGANoonPalette, VGAProfile.lodScale);
     const models = new ModelManager(materials, [
         new BackgroundModelLibBuilder(BackgroundModelLibBuilder.Type.GROUND),
         new BackgroundModelLibBuilder(BackgroundModelLibBuilder.Type.SKY),

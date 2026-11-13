@@ -26,11 +26,15 @@ export class Scene {
         }
     }
 
-    buildRenderLists(targetWidth: number, targetHeight: number, camera: THREE.Camera, renderLists: Map<string, THREE.Scene>, palette: Palette) {
+    buildRenderLists(
+        targetWidth: number, targetHeight: number,
+        camera: THREE.Camera, renderLists: Map<string, THREE.Scene>, palette: Palette,
+        lodScale: number) {
+
         for (let i = 0; i < this.entities.length; i++) {
             const entity = this.entities[i];
             if (entity.enabled) {
-                entity.render3D(targetWidth, targetHeight, camera, renderLists, palette);
+                entity.render3D(targetWidth, targetHeight, camera, renderLists, palette, lodScale);
             }
         }
     }

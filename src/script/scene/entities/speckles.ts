@@ -41,7 +41,7 @@ export class SpecklesEntity implements Entity {
         //
     }
 
-    render3D(targetWidth: number, targetHeight: number, camera: THREE.Camera, layers: Map<string, THREE.Scene>, palette: Palette): void {
+    render3D(targetWidth: number, targetHeight: number, camera: THREE.Camera, layers: Map<string, THREE.Scene>, palette: Palette, lodScale: number): void {
         const layer = layers.get(SceneLayers.EntityFlats);
         if (!layer) return;
 
