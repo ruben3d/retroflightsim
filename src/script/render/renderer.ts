@@ -67,7 +67,8 @@ export class Renderer {
         this.composeCamera = new THREE.OrthographicCamera(-composeWidth / 2, composeWidth / 2, composeHeight / 2, -composeHeight / 2, -10, 10);
         this.palette = palette;
         this.renderer = new THREE.WebGL1Renderer({ antialias: false });
-        this.renderer.setPixelRatio(window.devicePixelRatio);
+        this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        this.renderer.domElement.addEventListener('webglcontextlost', (event) => event.preventDefault(), false);
         assertExpr(this.renderer.extensions.has('ANGLE_instanced_arrays'), 'Renderer: WebGL1 extension "ANGLE_instanced_arrays" is required');
         this.renderer.autoClear = false;
         this.renderer.sortObjects = false;

@@ -7,6 +7,8 @@ export interface KernelTask {
 
 // 60fps, measured in ms
 const DEFAULT_FRAME_DURATION: number = 1000.0 / 60.0;
+// Clamp frame deltas after tab switches or debugger pauses to protect physics integration
+const MAX_FRAME_DELTA_MS: number = 100.0;
 
 export class Kernel {
     private runTasksFn = () => { this.runTasks() };
@@ -49,11 +51,7 @@ export class Kernel {
         if (this.targetFPS) {
             this.targetFPSprogress += deltaMs;
             if (this.targetFPSprogress >= this.targetFPSLength) {
-                // This might cause frame skips when deltaMs > targetFPSLength
-                do {
-                    this.targetFPSprogress -= this.targetFPSLength;
-                } while (this.targetFPSprogress >= this.targetFPSLength);
-
+                this.targetFPSprogress %= this.targetFPSLength;
                 deltaMs = this.targetFPSLength;
             } else {
                 // Not yet, let's wait a bit...
@@ -70,7 +68,7 @@ export class Kernel {
 
     private updateDeltas(): number {
         const now = performance.now();
-        const deltaMs = now - this.prevTime;
+        const deltaMs = Math.min(Math.max(now - this.prevTime, 0), MAX_FRAME_DELTA_MS);
         this.prevTime = now;
         return deltaMs;
     }
