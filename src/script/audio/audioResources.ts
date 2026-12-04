@@ -18,6 +18,11 @@ export class AudioResource {
         request.responseType = 'arraybuffer';
         request.open('GET', url, true);
         request.onload = () => {
+            if (request.status !== 0 && (request.status < 200 || request.status >= 300)) {
+                this.state = AudioResourceState.ERROR;
+                console.error(`Error loading audio resource "${url}": HTTP ${request.status}`);
+                return;
+            }
             context.decodeAudioData(request.response,
                 buffer => {
                     this.buffer = buffer;
@@ -61,7 +66,9 @@ export class AudioResourceManager {
             const resource = new AudioResource(url, this.context, resource => this.onResourceLoaded(resource));
             wrapper = { resource, listeners: [listener] };
             this.resources.set(url, wrapper);
-        } else if (!wrapper.resource.isReady) {
+        } else if (wrapper.resource.isReady) {
+            listener(wrapper.resource);
+        } else {
             wrapper.listeners.push(listener);
         }
 

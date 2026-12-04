@@ -248,11 +248,16 @@ export class KeyboardControlDevice implements KernelTask {
             }
         });
 
-        document.addEventListener('blur', () => {
-            this.pitchState = Stick.IDLE;
-            this.rollState = Stick.IDLE;
-            this.yawState = Stick.IDLE;
-            this.throttleState = Stick.IDLE;
+        window.addEventListener('blur', () => {
+            if (this.pitchState === Stick.POSITIVE) this.pitchState = Stick.POSITIVE_ENDED;
+            else if (this.pitchState === Stick.NEGATIVE) this.pitchState = Stick.NEGATIVE_ENDED;
+            if (this.rollState === Stick.POSITIVE) this.rollState = Stick.POSITIVE_ENDED;
+            else if (this.rollState === Stick.NEGATIVE) this.rollState = Stick.NEGATIVE_ENDED;
+            if (this.yawState === Stick.POSITIVE) this.yawState = Stick.POSITIVE_ENDED;
+            else if (this.yawState === Stick.NEGATIVE) this.yawState = Stick.NEGATIVE_ENDED;
+            if (this.throttleState === Stick.POSITIVE || this.throttleState === Stick.NEGATIVE) {
+                this.throttleState = Stick.IDLE;
+            }
         });
     }
 }
