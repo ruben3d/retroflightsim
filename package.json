@@ -3,6 +3,7 @@
     "description": "Simulating early 90s flight sim visuals",
     "version": "0.0.1",
     "scripts": {
+        "build:phone": "webpack --mode=production --env phone",
         "build": "webpack --mode=development",
         "build:prod": "webpack --mode=production",
         "serve": "ws -d dist"

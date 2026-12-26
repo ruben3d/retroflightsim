@@ -28,6 +28,8 @@ import { Game, GameRenderTask, GameUpdateTask } from './state/game';
 import { FlightModels, TechProfiles } from './state/gameDefs';
 
 
+declare const PHONE_CONTROLS: boolean;
+
 function setup(): [Kernel, ConfigService, KeyboardControlDevice, JoystickControlDevice] {
     const config = new ConfigService(
         { [TechProfiles.CGA]: CGAProfile, [TechProfiles.EGA]: EGAProfile, [TechProfiles.VGA]: VGAProfile, [TechProfiles.SVGA]: SVGAProfile },
@@ -60,6 +62,10 @@ function setup(): [Kernel, ConfigService, KeyboardControlDevice, JoystickControl
     kernel.addTask(materials);
     kernel.addTask(keyboardInput);
     kernel.addTask(joystickInput);
+    if (PHONE_CONTROLS) {
+        const { setupPhone } = require('../../phone/phone.mjs');
+        kernel.addTask(setupPhone(game.getPlayer()));
+    }
     kernel.addTask(new GameUpdateTask(game));
     kernel.addTask(new GameRenderTask(game));
 

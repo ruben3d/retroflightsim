@@ -1,2 +1,3 @@
 node_modules
 *.blend1
+/dist-phone/

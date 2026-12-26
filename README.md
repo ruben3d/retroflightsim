@@ -40,6 +40,27 @@ $ npm run serve
 ```
 Then open `localhost:8000` in your web browser (tested on Chrome/Linux).
 
+### Optional phone controls
+
+To use a separate phone as the joystick, build this edition instead. From the game directory with the usual build dependencies installed, use Node.js 22 or newer and a clean [Controller+ SDK](https://github.com/controller-plus/sdk) checkout:
+
+```
+$ git clone --depth 1 --branch v0.40.4 https://github.com/controller-plus/sdk.git ../sdk
+$ npm run build:phone -- --env sdk=../sdk
+$ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist-phone
+```
+
+Open `http://127.0.0.1:8000` on the computer. Choose **Phone controls** and **Connect**. Scan the code on the computer with the phone camera, or use **Enter code** on controller.plus when a short code is shown. Choose **Join in your browser**, then **Play** or **Skip**. No app or account is needed. Look for **P1 PHONE** on both screens.
+
+* Slide the throttle up and let go. Pull the horizon down to pitch up once you have enough airspeed. Drag sideways to roll. Hold **Yaw L/R** to steer. Use **Gear** after takeoff and **Flaps** as needed.
+* **Select** cycles through Flight, Views and Systems. The stick and throttle stay available. Select a target before using Track. **Start** returns to the cockpit and Flight controls.
+* After a crash, tap **Restart**. If the lever was up, set it where you want it and press **Start** to apply power again.
+* Reopen **P1 PHONE** to disconnect. A lost connection releases phone input. Keep the phone tab open to resume the same seat. The keyboard and joystick still work.
+
+Only **Connect** or **Retry** loads the local `controller-plus.js` chunk (SDK `src/relay-host.mjs` and its imports) and requests a one-player room from `https://controller.plus/relay/api/rooms`. The service supplies the invitation, runs the browser controller on the phone and relays input and private control layouts over WebSocket. The game sends its title, identifier, controller requirements and seat limit, with no flight telemetry. Keep invitations private. Disconnect or close the page to end the room.
+
+The optional build checks SDK revision `6576f93d770b32155411834ddc157269d927481c`. Keep `controller-plus.LICENSE.md` (Controller+ SDK Integration License 0.1) with this edition. The game remains MIT. Use the regular build and `dist` for offline play without the adapter or SDK. Run the input tests with `node --test phone/flight.test.mjs`.
+
 ## Instructions
 
 ### Settings

@@ -1,0 +1,98 @@
+#phone {
+    position: fixed;
+    z-index: 1;
+    top: 1rem;
+    left: 5rem;
+    color: white;
+    text-shadow: none;
+}
+
+#panel.open ~ #phone {
+    display: none;
+}
+
+#phone button {
+    min-height: 3rem;
+    padding: 0 1rem;
+    border: none;
+    border-radius: 1.5rem;
+    font: inherit;
+    cursor: pointer;
+    background: white;
+    color: black;
+}
+
+#phone-toggle::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 16px;
+    margin-right: 0.6rem;
+    border: 2px solid;
+    border-bottom-width: 4px;
+    border-radius: 4px;
+    vertical-align: middle;
+}
+
+#phone #phone-toggle[aria-expanded=true], #phone #phone-toggle:hover, #phone.paired #phone-toggle {
+    background: #111d29;
+    color: var(--pilot);
+}
+
+#phone-panel {
+    width: min(18rem, 100vw - 4rem);
+    margin-top: 0.5rem;
+    padding: 1rem;
+    max-height: calc(100vh - 8rem);
+    overflow-y: auto;
+    background: rgba(9, 19, 30, 0.96);
+    border-radius: 0.6rem;
+    line-height: 1.4;
+}
+
+#phone h2 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+#phone p {
+    font-weight: normal;
+}
+
+#phone b, #phone-code {
+    color: var(--pilot);
+}
+
+#phone img {
+    box-sizing: border-box;
+    background: white;
+    padding: 1rem;
+    width: 100%;
+}
+
+#phone-code {
+    text-align: center;
+    font: bold 1.1rem monospace;
+    white-space: pre;
+    user-select: text;
+}
+
+#phone #phone-action {
+    background: var(--pilot);
+    width: 100%;
+    border-radius: 0.4rem;
+}
+
+#phone #phone-action:hover {
+    background: white;
+}
+
+@media (max-width: 450px) {
+    #phone {
+        top: 9rem;
+        left: 1rem;
+    }
+    #phone-panel {
+        max-height: calc(100vh - 16rem);
+    }
+}
